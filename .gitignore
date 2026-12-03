@@ -1,0 +1,18 @@
+
+# Ignore everything by default
+*
+
+# Keep the gitignore file
+!.gitignore
+
+# Include custom theme
+!themes/
+themes/*
+!themes/evolve-theme/
+!themes/evolve-theme/**
+
+# Include custom plugin
+!plugins/
+plugins/*
+!plugins/evolve-shop-rules/
+!plugins/evolve-shop-rules/**

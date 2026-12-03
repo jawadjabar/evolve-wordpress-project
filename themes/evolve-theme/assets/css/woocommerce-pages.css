@@ -1,0 +1,627 @@
+/* =========================================================
+   Evolve: Cart, Checkout, Thank You, My Account (Task 12)
+   Uses the tokens from main.css :root. Loaded after main.css.
+   Login, forms, buttons, notices, tables and the My Account
+   sidebar are already styled there, so this adds only the rest.
+   ========================================================= */
+
+/* ---------- 1. Fixes for WooCommerce markup ---------- */
+
+/* main.css has a global .form-row { display:grid } for the contact form.
+   WooCommerce uses the same class, so reset it inside WooCommerce forms. */
+.woocommerce form .form-row {
+  display: block;
+  padding: 0;
+}
+
+/* Hidden labels (coupon, quantity) */
+.woocommerce .screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+}
+
+.woocommerce h3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  margin-bottom: 1rem;
+}
+
+.woocommerce .woocommerce-notices-wrapper {
+  grid-column: 1 / -1;
+}
+
+/* Plain checkboxes / radios use the brand colour */
+.woocommerce input[type="checkbox"],
+.woocommerce input[type="radio"] {
+  accent-color: var(--deep);
+}
+
+/* ---------- 2. Cart ---------- */
+.woocommerce table.cart td.product-remove {
+  width: 56px;
+  text-align: center;
+}
+
+.woocommerce a.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--muted);
+  border: 1px solid var(--stone);
+  border-radius: 50%;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.woocommerce a.remove:hover {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--white);
+}
+
+.woocommerce table.cart td.product-thumbnail {
+  width: 110px;
+}
+
+.woocommerce table.cart td.product-thumbnail img {
+  display: block;
+  width: 80px;
+  height: auto;
+}
+
+.woocommerce table.cart td.product-name a {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  color: var(--ink);
+  transition: color 0.25s var(--ease);
+}
+
+.woocommerce table.cart td.product-name a:hover {
+  color: var(--deep);
+}
+
+.woocommerce table.cart td.product-price,
+.woocommerce table.cart td.product-subtotal {
+  color: var(--deep);
+}
+
+.woocommerce .quantity input.qty {
+  width: 80px;
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+}
+
+/* Coupon (left) + Update cart (right) */
+.woocommerce table.cart td.actions {
+  background: var(--linen);
+  padding: 1rem;
+}
+
+.woocommerce table.cart td.actions::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.woocommerce td.actions .coupon {
+  float: left;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.woocommerce td.actions .coupon .input-text {
+  width: 210px;
+}
+
+.woocommerce td.actions > button.button {
+  float: right;
+}
+
+/* Totals card (same look as the form cards) */
+.woocommerce .cart-collaterals {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.woocommerce .cart_totals {
+  width: 100%;
+  max-width: 440px;
+  padding: 2rem;
+  background: var(--linen);
+  border: 1px solid var(--line);
+}
+
+.woocommerce .cart_totals h2 {
+  font-size: 1.7rem;
+}
+
+.woocommerce .cart_totals table.shop_table {
+  background: var(--white);
+}
+
+.woocommerce .cart_totals .order-total th,
+.woocommerce .cart_totals .order-total td {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: var(--deep);
+}
+
+/* The "Proceed to checkout" link is <a class="button">, which the
+   button rules in main.css do not cover, so give it the same style. */
+.woocommerce .wc-proceed-to-checkout a.checkout-button,
+.woocommerce .return-to-shop a.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--deep);
+  color: var(--white);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: background 0.25s var(--ease);
+}
+
+.woocommerce .wc-proceed-to-checkout a.checkout-button:hover,
+.woocommerce .return-to-shop a.button:hover {
+  background: #164469;
+}
+
+.woocommerce .cart-empty {
+  padding: 1rem 0;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  color: var(--ink);
+}
+
+.woocommerce .return-to-shop {
+  text-align: center;
+}
+
+.woocommerce .return-to-shop a.button {
+  display: inline-flex;
+}
+
+/* Shipping method list */
+.woocommerce ul#shipping_method {
+  list-style: none;
+}
+
+.woocommerce ul#shipping_method label {
+  display: inline;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+/* ---------- 3. Checkout ---------- */
+.woocommerce form.checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  align-items: start;
+}
+
+.woocommerce form.checkout #customer_details {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.woocommerce form.checkout #order_review_heading {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+
+.woocommerce form.checkout #order_review {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 2rem;
+  background: var(--linen);
+  border: 1px solid var(--line);
+}
+
+.woocommerce .col2-set .col-1,
+.woocommerce .col2-set .col-2 {
+  float: none;
+  width: 100%;
+  max-width: 100%;
+}
+
+.woocommerce .woocommerce-billing-fields__field-wrapper,
+.woocommerce .woocommerce-shipping-fields__field-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.2rem;
+}
+
+.woocommerce .woocommerce-billing-fields__field-wrapper .form-row-wide,
+.woocommerce .woocommerce-shipping-fields__field-wrapper .form-row-wide,
+.woocommerce .woocommerce-additional-fields .form-row {
+  grid-column: 1 / -1;
+}
+
+.woocommerce .form-row-first,
+.woocommerce .form-row-last {
+  float: none;
+  width: 100%;
+}
+
+.woocommerce .woocommerce-additional-fields {
+  margin-top: 1.5rem;
+}
+
+/* Coupon box above the form */
+.woocommerce form.checkout_coupon {
+  margin: 0 0 2rem;
+  padding: 1.5rem 2rem;
+  background: var(--linen);
+  border: 1px solid var(--line);
+}
+
+/* Order review */
+.woocommerce #order_review table.shop_table {
+  background: var(--white);
+}
+
+.woocommerce #order_review .order-total th,
+.woocommerce #order_review .order-total td {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: var(--deep);
+}
+
+/* Payment methods (Stripe etc.) */
+.woocommerce #payment ul.payment_methods {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.woocommerce #payment ul.payment_methods > li {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.woocommerce #payment ul.payment_methods > li:last-child {
+  border-bottom: 0;
+}
+
+.woocommerce #payment ul.payment_methods > li > label {
+  display: inline;
+  margin: 0 0 0 0.4rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.95rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.woocommerce #payment .payment_box {
+  margin-top: 0.9rem;
+  padding: 1rem;
+  background: var(--linen);
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.woocommerce #payment .payment_box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Stripe card fields look like the other inputs */
+.woocommerce .wc-stripe-elements-field,
+.woocommerce .StripeElement {
+  padding: 0.85rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: 4px;
+}
+
+.woocommerce .woocommerce-terms-and-conditions-wrapper {
+  margin-bottom: 1rem;
+}
+
+.woocommerce #place_order {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* Country / state dropdowns (select2 renders in <body>) */
+.select2-container--default .select2-selection--single {
+  height: auto;
+  padding: 0.6rem 0.4rem;
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: 4px;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  padding: 0 0.6rem;
+  line-height: 1.6;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--ink);
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 100%;
+  right: 8px;
+}
+
+.select2-container--default.select2-container--open .select2-selection--single,
+.select2-container--default.select2-container--focus .select2-selection--single {
+  border-color: var(--deep);
+}
+
+.select2-dropdown {
+  border-color: var(--stone);
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-weight: 300;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected],
+.select2-container--default .select2-results__option--highlighted[data-selected] {
+  background: var(--deep);
+  color: var(--white);
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+  border: 1px solid var(--stone);
+  border-radius: 4px;
+}
+
+/* ---------- 4. Thank You ---------- */
+.woocommerce .woocommerce-order {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.woocommerce .woocommerce-thankyou-order-received {
+  margin: 0 0 2rem;
+  padding: 1.5rem 1.75rem;
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  line-height: 1.3;
+  color: var(--ink);
+  background: var(--linen);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+}
+
+.woocommerce ul.woocommerce-order-overview {
+  list-style: none;
+  margin: 0 0 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+}
+
+.woocommerce ul.woocommerce-order-overview li {
+  padding: 1.2rem 1rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--linen);
+  border: 1px solid var(--line);
+}
+
+.woocommerce ul.woocommerce-order-overview li strong {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--deep);
+}
+
+.woocommerce .woocommerce-order-details,
+.woocommerce .woocommerce-customer-details {
+  margin-bottom: 2rem;
+}
+
+.woocommerce .woocommerce-columns--addresses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.woocommerce .woocommerce-columns--addresses .col-1,
+.woocommerce .woocommerce-columns--addresses .col-2 {
+  float: none;
+  width: 100%;
+}
+
+.woocommerce address {
+  padding: 1.25rem;
+  font-style: normal;
+  line-height: 1.8;
+  color: var(--muted);
+  background: var(--linen);
+  border: 1px solid var(--line);
+}
+
+/* ---------- 5. My Account (extra details) ---------- */
+.woocommerce .woocommerce-orders-table a.woocommerce-button {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.68rem;
+}
+
+.woocommerce .woocommerce-orders-table a.woocommerce-button + a.woocommerce-button {
+  margin-left: 0.4rem;
+}
+
+.woocommerce .woocommerce-Addresses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.woocommerce .woocommerce-Addresses .u-column1,
+.woocommerce .woocommerce-Addresses .u-column2 {
+  float: none;
+  width: 100%;
+}
+
+.woocommerce .woocommerce-Address-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.woocommerce .woocommerce-Address-title a {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--deep);
+  text-decoration: underline;
+}
+
+.woocommerce-MyAccount-content fieldset {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+}
+
+.woocommerce-MyAccount-content legend {
+  padding: 0 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+
+.woocommerce-MyAccount-content .woocommerce-form-row em,
+.woocommerce-MyAccount-content #account_display_name_description {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- 6. Responsive ---------- */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .woocommerce form.checkout {
+    grid-template-columns: 1fr;
+  }
+
+  .woocommerce form.checkout #customer_details,
+  .woocommerce form.checkout #order_review_heading,
+  .woocommerce form.checkout #order_review {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .woocommerce .cart-collaterals {
+    justify-content: stretch;
+  }
+
+  .woocommerce .cart_totals {
+    max-width: none;
+  }
+
+  /* sidebar becomes a scrollable row of tabs */
+  .woocommerce-MyAccount-navigation ul {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .woocommerce-MyAccount-navigation li a {
+    white-space: nowrap;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .woocommerce-MyAccount-navigation li:last-child a {
+    border-right: 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .woocommerce .woocommerce-billing-fields__field-wrapper,
+  .woocommerce .woocommerce-shipping-fields__field-wrapper,
+  .woocommerce .woocommerce-columns--addresses,
+  .woocommerce .woocommerce-Addresses {
+    grid-template-columns: 1fr;
+  }
+
+  /* Cart and orders tables become stacked cards */
+  .woocommerce table.shop_table_responsive thead {
+    display: none;
+  }
+
+  .woocommerce table.shop_table_responsive tr {
+    display: block;
+    border-bottom: 2px solid var(--line);
+  }
+
+  .woocommerce table.shop_table_responsive td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    text-align: right;
+  }
+
+  .woocommerce table.shop_table_responsive td::before {
+    content: attr(data-title);
+    text-align: left;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .woocommerce table.cart td.product-remove,
+  .woocommerce table.cart td.product-thumbnail,
+  .woocommerce table.cart td.actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .woocommerce td.actions .coupon {
+    float: none;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .woocommerce td.actions .coupon .input-text {
+    width: 100%;
+  }
+
+  .woocommerce td.actions > button.button {
+    float: none;
+    width: 100%;
+    margin-top: 0.8rem;
+  }
+
+  .woocommerce .cart_totals,
+  .woocommerce form.checkout #order_review,
+  .woocommerce form.checkout_coupon {
+    padding: 1.25rem;
+  }
+}

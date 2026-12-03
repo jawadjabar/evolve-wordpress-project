@@ -1,0 +1,1791 @@
+/* =========================================================
+   Evolve Theme - main.css
+   Copied from the Evolve Health & Beauty HTML template.
+   Removed: .page / .page.active (WordPress handles pages now)
+   Added:   WordPress menu list rules, mobile nav list, admin bar fix
+   ========================================================= */
+
+:root {
+  --deep: #1F5A8A;
+  --blue: #2C74B8;
+  --teal: #5BC3AE;
+  --white: #FFFFFF;
+  --linen: #F7F6F3;
+  --stone: #DDD6CE;
+  --ink: #1A1A1A;
+  --muted: #666666;
+  --line: #ECEAE5;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --max: 1200px;
+
+  /* Product card border colours (task 2). ACF can override these later. */
+  --c1: var(--deep);
+  --c2: var(--blue);
+  --c3: var(--teal);
+  --c4: var(--stone);
+  --c5: var(--ink);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--deep);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.btn--brand {
+  background: var(--deep);
+  color: var(--white);
+}
+
+.btn--brand:hover {
+  background: #164469;
+}
+
+.btn--outline-light {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.85);
+  color: var(--white);
+}
+
+.btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.btn--dark {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.btn--dark:hover {
+  background: #333333;
+}
+
+/* Announcement Bar */
+.announcement-bar {
+  background: var(--deep);
+  color: var(--white);
+  text-align: center;
+  padding: 0.55rem 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.announcement-bar a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  font-weight: 400;
+}
+
+/* Crisp White Header with Frosted Blur */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 24px rgba(31, 90, 138, 0.06);
+}
+
+/* Keep the sticky header below the WordPress admin bar when logged in */
+.admin-bar .site-header { top: 32px; }
+@media (max-width: 782px) {
+  .admin-bar .site-header { top: 46px; }
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: 2rem;
+}
+
+.logo-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo-lockup {
+  height: 44px;
+  width: auto;
+  mix-blend-mode: multiply;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--ink);
+  padding: 0.35rem 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--deep);
+  border-bottom-color: var(--deep);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem;
+  color: var(--ink);
+}
+
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease);
+}
+
+.mobile-nav.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* WordPress prints the menu as a <ul>, so lay it out the same way */
+.mobile-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.mobile-nav a {
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--ink);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 80vh;
+  min-height: 540px;
+  max-height: 780px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26, 26, 26, 0.7) 0%, rgba(26, 26, 26, 0.2) 55%, rgba(26, 26, 26, 0.1) 100%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0 0 4rem;
+  color: var(--white);
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-inner h1 {
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  font-weight: 300;
+  margin-bottom: 1rem;
+  max-width: 720px;
+}
+
+.hero-sub {
+  max-width: 600px;
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Sections */
+.section {
+  padding: 5.5rem 0;
+}
+
+.section--linen {
+  background: var(--linen);
+  padding: 5.5rem 0;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 3.5rem;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  margin: 0.6rem 0 0.8rem;
+}
+
+.section-head p {
+  color: var(--muted);
+}
+
+.split-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.split-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--linen);
+}
+
+.split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 2rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+}
+
+.pillar-card,
+.treatment-card,
+.menu-card,
+.testimonial-box,
+.booking-box,
+details.faq-item {
+  box-shadow: 0 10px 28px -8px rgba(31, 90, 138, 0.12);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.pillar-card:hover,
+.treatment-card:hover,
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px -12px rgba(31, 90, 138, 0.2);
+}
+
+/* 300px Inner Page Image Banner */
+.inner-banner {
+  position: relative;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 4rem;
+  color: var(--white);
+  overflow: hidden;
+}
+
+.inner-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 34, 43, 0.48);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.inner-banner h1 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  padding: 0 1.5rem;
+}
+
+.inner-sub {
+  text-align: center;
+  color: var(--muted);
+  max-width: 640px;
+  margin: -2rem auto 3.5rem;
+  padding: 0 1.5rem;
+}
+
+/* Shared Bottom CTA with Image & Blur */
+.cta-banner {
+  position: relative;
+  padding: 6rem 1.5rem;
+  background-image: url('https://images.unsplash.com/photo-1552693673-1bf958298935?w=1800&q=80');
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cta-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(22, 34, 43, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.cta-glass {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 3.5rem 2.5rem;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  color: var(--white);
+}
+
+.cta-glass h2 {
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  margin-bottom: 0.8rem;
+}
+
+.cta-glass p {
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 520px;
+  margin: 0 auto 2rem;
+}
+
+.pillar-card {
+  background: var(--white);
+  padding: 2.2rem 2rem;
+  border: 1px solid var(--line);
+}
+
+.pillar-card h3 {
+  font-size: 1.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.pillar-card p {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.treatment-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.treatment-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.treatment-body {
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.treatment-body h3 {
+  font-size: 1.55rem;
+  margin-bottom: 0.4rem;
+}
+
+.treatment-tagline {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--deep);
+  margin-bottom: 0.85rem;
+}
+
+.treatment-body p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.treatment-meta {
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+  margin-bottom: 1rem;
+}
+
+.testimonial-box {
+  padding: 2.4rem;
+  background: var(--linen);
+  border-left: 3px solid var(--deep);
+}
+
+.testimonial-box blockquote {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-style: italic;
+  line-height: 1.45;
+  margin-bottom: 1rem;
+}
+
+.testimonial-box cite {
+  font-style: normal;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--deep);
+}
+
+/* Inner Page Header */
+.page-head {
+  padding: 4.5rem 0 3rem;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4rem;
+}
+
+.page-head h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  margin: 0.6rem 0 0.8rem;
+}
+
+.page-head p {
+  color: var(--muted);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Full Treatment Menu List */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  padding-bottom: 5rem;
+}
+
+.menu-card {
+  border: 1px solid var(--line);
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.menu-card-body {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.menu-card-body h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.menu-sub {
+  font-size: 0.85rem;
+  color: var(--deep);
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+.menu-card-body p {
+  color: var(--muted);
+  font-size: 0.93rem;
+  margin-bottom: 1rem;
+}
+
+.menu-benefits {
+  font-size: 0.88rem;
+  padding: 0.9rem 1rem;
+  background: var(--linen);
+  margin-bottom: 1.4rem;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  max-width: 820px;
+  margin: 0 auto 5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+details.faq-item {
+  border: 1px solid var(--line);
+  padding: 1.35rem 1.6rem;
+  background: var(--white);
+}
+
+details.faq-item summary {
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item p {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Contact & Booking */
+.booking-box {
+  background: var(--linen);
+  padding: 2.5rem;
+  margin-bottom: 4rem;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.booking-form {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #D8D4CC;
+  background: var(--white);
+  border-radius: 4px;
+}
+
+.form-success {
+  display: none;
+  padding: 1rem 1.2rem;
+  background: var(--linen);
+  border-left: 3px solid var(--teal);
+  font-size: 0.92rem;
+}
+
+.form-success.visible {
+  display: block;
+}
+
+.hours-list {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.45rem;
+}
+
+/* Policy List */
+.policy-block {
+  max-width: 820px;
+  margin: 0 auto 3.5rem;
+}
+
+.policy-block h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.policy-block ul {
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.7rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--stone);
+  padding: 4.5rem 0 2.5rem;
+  color: var(--ink);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+}
+
+.footer-links a:hover {
+  color: var(--deep);
+}
+
+.footer-mark {
+  width: 56px;
+  height: auto;
+  mix-blend-mode: multiply;
+  margin-top: 1rem;
+}
+
+.footer-bottom {
+  padding-top: 1.8rem;
+  border-top: 1px solid rgba(26, 26, 26, 0.1);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (max-width: 1024px) {
+  .split-2,
+  .booking-box,
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .nav-list {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .split-2,
+  .grid-3,
+  .grid-2,
+  .menu-grid,
+  .booking-box,
+  .form-row,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   WooCommerce base (Step 2)
+   ========================================================= */
+.evolve-wc {
+  padding-top: 3.5rem;
+  padding-bottom: 5rem;
+}
+
+/* ---- Product grid ---- */
+ul.products {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 2rem;
+  padding: 0;
+  margin: 0 0 3rem;
+}
+
+/* ---- Product card ---- */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 2px solid var(--line);
+  box-shadow: 0 10px 28px -8px rgba(31, 90, 138, 0.12);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px -12px rgba(31, 90, 138, 0.2);
+}
+
+.product-card__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--linen);
+}
+
+.product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-card__body {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-card__cat a {
+  color: inherit;
+}
+
+.product-card__title {
+  font-size: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.product-card__title a {
+  color: var(--ink);
+}
+
+.product-card__excerpt {
+  color: var(--muted);
+  font-size: 0.93rem;
+  margin-bottom: 1rem;
+}
+
+.product-card__price {
+  margin-top: auto;
+  margin-bottom: 1.2rem;
+  font-size: 1rem;
+  color: var(--deep);
+}
+
+.product-card__price del {
+  color: var(--muted);
+  margin-right: 0.4rem;
+}
+
+.product-card__price ins {
+  text-decoration: none;
+}
+
+.product-card .btn {
+  align-self: flex-start;
+}
+
+a.added_to_cart {
+  display: block;
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--deep);
+}
+
+/* ---- Single product page ---- */
+.single-product div.product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.single-product .woocommerce-product-gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.single-product .summary .product_title {
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  margin-bottom: 0.8rem;
+}
+
+.single-product .summary .price {
+  display: block;
+  font-size: 1.3rem;
+  color: var(--deep);
+  margin-bottom: 1.2rem;
+}
+
+.single-product .summary p {
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+
+.single-product .woocommerce-tabs,
+.single-product .related,
+.single-product .upsells {
+  grid-column: 1 / -1;
+}
+
+.single-product .woocommerce-tabs ul.tabs {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.single-product .woocommerce-tabs ul.tabs li.active a {
+  color: var(--deep);
+  border-bottom: 1px solid var(--deep);
+}
+
+.single_add_to_cart_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: var(--deep);
+  color: var(--white);
+  cursor: pointer;
+  transition: background 0.25s var(--ease);
+}
+
+.single_add_to_cart_button:hover {
+  background: #164469;
+}
+
+/* =========================================================
+   Shop page (Step 3)
+   ========================================================= */
+.shop-top {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.shop-search,
+.shop-sort {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: 4px;
+  padding: 0.85rem 1rem;
+}
+
+.shop-search {
+  flex: 1;
+}
+
+.shop-search:focus,
+.shop-sort:focus {
+  outline: none;
+  border-color: var(--deep);
+}
+
+.shop-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.shop-sidebar {
+  background: var(--linen);
+  padding: 1.8rem;
+  border: 1px solid var(--line);
+}
+
+.filter-group {
+  margin-bottom: 1.8rem;
+}
+
+.filter-group h4 {
+  font-size: 1.35rem;
+  margin-bottom: 0.8rem;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  padding: 0.3rem 0;
+  cursor: pointer;
+}
+
+.check input {
+  accent-color: var(--deep);
+  width: 16px;
+  height: 16px;
+}
+
+.shop-count {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+/* 3 cards per row (3 products load per page) */
+#productGrid {
+  grid-template-columns: repeat(3, 1fr);
+  transition: opacity 0.2s;
+}
+
+#productGrid.is-loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.shop-empty {
+  grid-column: 1 / -1;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.load-more-wrap {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.load-more-wrap .btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* =========================================================
+   Product card dynamic borders (Step 4)
+   Uses --c1 to --c5 from :root (ACF will make these editable)
+   ========================================================= */
+.product-card.card-border-1 { border-color: var(--c1); }
+.product-card.card-border-2 { border-color: var(--c2); }
+.product-card.card-border-3 { border-color: var(--c3); }
+.product-card.card-border-4 { border-color: var(--c4); }
+.product-card.card-border-5 { border-color: var(--c5); }
+
+/* =========================================================
+   WooCommerce / Shop responsive rules
+   (kept together at the end so they override the rules above)
+   ========================================================= */
+@media (max-width: 1100px) {
+  #productGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  ul.products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  ul.products,
+  #productGrid,
+  .single-product div.product {
+    grid-template-columns: 1fr;
+  }
+  .shop-top {
+    flex-direction: column;
+  }
+}
+
+
+/* =========================================================
+   Free product label in the cart (Step 5)
+   ========================================================= */
+.free-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.15rem 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--teal);
+  color: var(--white);
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+/* =========================================================
+   Homepage / shortcode product slider (Step 7)
+   ========================================================= */
+.product-slider {
+  position: relative;
+}
+
+.product-slider__title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.product-slider .swiper {
+  padding: 0.5rem 0.5rem 3.2rem;   /* room for card shadow + dots */
+}
+
+.product-slider .swiper-wrapper {
+  list-style: none;
+}
+
+.product-slider .swiper-slide {
+  height: auto;
+}
+
+.product-slider .swiper-pagination-bullet {
+  background: var(--stone);
+  opacity: 1;
+}
+
+.product-slider .swiper-pagination-bullet-active {
+  background: var(--deep);
+}
+
+.slider-btn {
+  position: absolute;
+  top: 38%;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--deep);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 18px -6px rgba(31, 90, 138, 0.3);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.slider-btn:hover {
+  background: var(--deep);
+  color: var(--white);
+}
+
+.slider-prev { left: -1.2rem; }
+.slider-next { right: -1.2rem; }
+
+.slider-btn.swiper-button-disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (max-width: 700px) {
+  .slider-prev { left: -0.4rem; }
+  .slider-next { right: -0.4rem; }
+}
+
+/* =========================================================
+   Product gallery page (Step 8)
+   ========================================================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  padding: 3rem 0 5rem;
+}
+
+.gallery-item {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--linen);
+  border: 1px solid var(--line);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-item__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.4rem 1rem 0.9rem;
+  background: linear-gradient(to top, rgba(26, 26, 26, 0.75), transparent);
+  color: var(--white);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  transform: translateY(100%);
+  transition: transform 0.35s var(--ease);
+}
+
+.gallery-item:hover .gallery-item__caption,
+.gallery-item:focus-visible .gallery-item__caption {
+  transform: none;
+}
+
+/* Phones and tablets have no hover, so always show the name */
+@media (hover: none) {
+  .gallery-item__caption {
+    transform: none;
+  }
+}
+
+.gallery-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 3rem 1rem;
+}
+
+/* Lightbox text in the theme fonts */
+.glightbox-clean .gslide-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+
+.glightbox-clean .gslide-desc {
+  font-family: var(--sans);
+}
+
+@media (max-width: 700px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+}
+
+/* =========================================================
+   Notices and pop-up messages (Step 9)
+   ========================================================= */
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.woocommerce-message { border-left-color: var(--teal); }
+.woocommerce-info    { border-left-color: var(--deep); }
+
+.woocommerce-error {
+  border-left-color: #b3261e;
+  background: #fdf3f2;
+}
+
+.woocommerce-error li + li {
+  margin-top: 0.3rem;
+}
+
+/* Text on the left, button ("View cart") on the right */
+.woocommerce-message,
+.woocommerce-info {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.woocommerce-message .button,
+.woocommerce-info .button {
+  flex-shrink: 0;
+  padding: 0.5rem 1.1rem;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: var(--deep);
+  color: var(--white);
+  border-radius: 4px;
+}
+
+/* ---- Pop-up messages ---- */
+.evolve-toasts {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 9999;
+  width: min(430px, calc(100vw - 2.4rem));
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  pointer-events: none;
+}
+
+.evolve-toast {
+  position: relative;
+  pointer-events: auto;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.25);
+  animation: evolveToastIn 0.35s var(--ease);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.evolve-toast .woocommerce-message,
+.evolve-toast .woocommerce-info,
+.evolve-toast .woocommerce-error {
+  margin: 0;
+  padding-right: 2.6rem;
+}
+
+.evolve-toast.is-leaving {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.evolve-toast__close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.6rem;
+  background: none;
+  border: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+@keyframes evolveToastIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.evolve-ajax-add.is-loading {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 700px) {
+  .evolve-toasts {
+    top: 0.8rem;
+    right: 0.8rem;
+    left: 0.8rem;
+    width: auto;
+  }
+}
+
+
+/* =========================================================
+   Login, registration and WooCommerce forms (Step 10)
+   Also reused by Cart, Checkout and My Account in Step 13
+   ========================================================= */
+.woocommerce h2 {
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  margin-bottom: 1.2rem;
+}
+
+/* Login + Register side by side */
+.woocommerce #customer_login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* Form cards */
+.woocommerce form.login,
+.woocommerce form.register,
+.woocommerce form.lost_reset_password {
+  background: var(--linen);
+  border: 1px solid var(--line);
+  padding: 2rem;
+  margin: 0 0 1.5rem;
+}
+
+/* Login alone (registration switched off) or lost password */
+.woocommerce > h2 + form.login,
+.woocommerce > form.lost_reset_password {
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Fields */
+.woocommerce form .form-row {
+  margin: 0 0 1.2rem;
+}
+
+.woocommerce form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--deep);
+}
+
+.woocommerce form label .required {
+  color: #b3261e;
+  text-decoration: none;
+}
+
+.woocommerce form .input-text,
+.woocommerce form select,
+.woocommerce form textarea {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: 4px;
+  padding: 0.85rem 1rem;
+}
+
+.woocommerce form .input-text:focus,
+.woocommerce form select:focus,
+.woocommerce form textarea:focus {
+  outline: none;
+  border-color: var(--deep);
+}
+
+/* Show / hide password */
+.woocommerce form .password-input {
+  position: relative;
+  display: block;
+}
+
+.woocommerce form .show-password-input {
+  position: absolute;
+  top: 50%;
+  right: 0.9rem;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.woocommerce form .show-password-input::after {
+  content: "Show";
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--deep);
+}
+
+.woocommerce form .show-password-input.display-password::after {
+  content: "Hide";
+}
+
+/* "Remember me" checkbox */
+.woocommerce form label.woocommerce-form__label-for-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.woocommerce form .woocommerce-form__input-checkbox {
+  accent-color: var(--deep);
+  width: 16px;
+  height: 16px;
+}
+
+/* Buttons (button elements only, so notice buttons keep their own style) */
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce a.woocommerce-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--deep);
+  color: var(--white);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.25s var(--ease);
+}
+
+.woocommerce button.button:hover,
+.woocommerce input.button:hover,
+.woocommerce a.woocommerce-button:hover {
+  background: #164469;
+}
+
+.woocommerce .lost_password {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+}
+
+.woocommerce .lost_password a {
+  color: var(--deep);
+  text-decoration: underline;
+}
+
+.woocommerce .woocommerce-privacy-policy-text {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+
+/* ---- Header: account link and cart count ---- */
+.cart-count {
+  display: inline-block;
+  min-width: 1.5em;
+  margin-left: 0.3rem;
+  padding: 0 0.4em;
+  border-radius: 999px;
+  background: var(--deep);
+  color: var(--white);
+  font-size: 0.7rem;
+  line-height: 1.5em;
+  text-align: center;
+}
+
+.cart-count[data-count="0"] {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .woocommerce #customer_login {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   Customer dashboard / My Account (Step 11)
+   Step 13 will fine-tune the details of these pages.
+   ========================================================= */
+body.logged-in.woocommerce-account .woocommerce {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.woocommerce-MyAccount-navigation ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+}
+
+.woocommerce-MyAccount-navigation li a {
+  display: block;
+  padding: 0.95rem 1.2rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.woocommerce-MyAccount-navigation li:last-child a {
+  border-bottom: 0;
+}
+
+.woocommerce-MyAccount-navigation li a:hover {
+  background: var(--linen);
+  color: var(--deep);
+}
+
+.woocommerce-MyAccount-navigation li.is-active a {
+  background: var(--deep);
+  color: var(--white);
+}
+
+.woocommerce-MyAccount-content h2,
+.woocommerce-MyAccount-content h3 {
+  margin-bottom: 1rem;
+}
+
+.woocommerce-MyAccount-content p {
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.woocommerce-MyAccount-content p a {
+  color: var(--deep);
+  text-decoration: underline;
+}
+
+/* Dashboard cards and shortcuts */
+.dash-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin: 1.8rem 0;
+}
+
+.dash-card {
+  background: var(--linen);
+  border: 1px solid var(--line);
+  padding: 1.4rem 1rem;
+  text-align: center;
+}
+
+.dash-card__num {
+  display: block;
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--deep);
+  margin-bottom: 0.4rem;
+}
+
+.dash-card__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dash-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+/* Tables (orders, purchase limit; Cart and Checkout reuse them in Step 13) */
+.woocommerce table.shop_table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+}
+
+.woocommerce table.shop_table th,
+.woocommerce table.shop_table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.woocommerce table.shop_table thead th {
+  background: var(--linen);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--deep);
+}
+
+.woocommerce table.shop_table tbody th {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.rules-list {
+  margin: 0 0 1.5rem 1.2rem;
+  color: var(--muted);
+}
+
+.rules-list li {
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 900px) {
+  body.logged-in.woocommerce-account .woocommerce {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+.origin-description p {
+    color: var(--muted);
+    margin-bottom: 1.1rem;
+}
